@@ -1,4 +1,10 @@
-# CompanyDB---Wesley Renaud, Nolan Van (dmojzes@uoguelph.ca), Daniel Mojzes(nvan@uoguelph.ca)
+# CompanyDB
+
+## Contributors
+
+- Wesley Renaud,
+- Nolan Van: dmojzes@uoguelph.ca,
+- Daniel Mojzes: nvan@uoguelph.ca
 
 ## How to Run the Program
 
