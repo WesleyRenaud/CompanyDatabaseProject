@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CompanyDB — Login</title>
+
+  <!-- Flask version -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+  <header>
+    <h1>CompanyDB</h1>
+    <nav>
+      <a href="/home">Employees</a>
+      <a href="/projects">Projects</a>
+      <a href="/employee-management">Employees CRUD</a>
+      <a href="/managers">Managers</a>
+    </nav>
+
+    <form action="{{ url_for('logout') }}" method="post" style="display:inline;">
+      <button type="submit" class="logout-btn">Logout</button>
+    </form>
+  </header>
+
+  <main>
+    <div id="flash-messages">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+    </div>  
+  
+    <h1>Projects</h1>
+
+    <label for="sort-by">Sort by:</label>
+    <select id="sort-by">
+      <option value="headcount-asc">Headcount ↑</option>
+      <option value="headcount-desc">Headcount ↓</option>
+      <option value="hours-asc">Total Hours ↑</option>
+      <option value="hours-desc">Total Hours ↓</option>
+    </select>
+
+    <table id="projects-table" class="table">
+        <thead>
+          <tr>
+            <th>Project Name</th>
+            <th>Department Name</th>
+            <th>Headcount</th>
+            <th>Total Assigned Hours</th>
+          </tr>
+        </thead>
+        <tbody id="table-body">
+        {% for p in projects %}
+          <tr class="table-row">
+            <td class="project-name"><a href="/projects/{{ p[1] }}">{{ p[0] or 'N/A' }}</a></td>
+            <td class="department-name">{{ p[2] or 'N/A' }}</td> 
+            <td class="project-headcount">{{ p[3] or 0 }}</td>
+            <td class="project-total-hours">{{ p[4] or 0 }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> CompanyDB. All rights reserved.
+  </footer>
+  <script src="{{ url_for('static', filename='scripts.js') }}"></script>
+</body>
+</html>

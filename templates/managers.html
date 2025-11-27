@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CompanyDB — Managers Overview</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+  <header>
+    <h1>CompanyDB</h1>
+    <nav>
+      <a href="/home">Employees</a>
+      <a href="/projects">Projects</a>
+      <a href="/employee-management">Employees CRUD</a>
+      <a href="/managers">Managers</a>
+    </nav>
+
+    <form action="{{ url_for('logout') }}" method="post" style="display:inline;">
+      <button type="submit" class="logout-btn">Logout</button>
+    </form>
+  </header>
+
+  <main>
+    <div id="flash-messages">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+    </div>
+
+    <h1>Managers Overview</h1>
+
+    <table id="manager-table" class="table">
+      <thead>
+        <tr>
+          <th>Department</th>
+          <th>Dept #</th>
+          <th>Manager</th>
+          <th>Employee Count</th>
+          <th>Total Hours</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for d in managers %}
+          <tr>
+            <!-- d[0] = Dname, d[1] = Dnumber -->
+            <td>{{ d[0] }}</td>
+            <td>{{ d[1] }}</td>
+
+            <!-- d[2], d[3], d[4] = manager Fname, Minit, Lname (may be NULL) -->
+            <td>
+              {% if d[2] %}
+                {{ d[2] }}
+                {% if d[3] %} {{ d[3] }}.{% endif %}
+                {{ d[4] }}
+              {% else %}
+                N/A
+              {% endif %}
+            </td>
+
+            <!-- d[5] = employee_count, d[6] = total_hours -->
+            <td>{{ d[5] }}</td>
+            <td>{{ d[6] }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> CompanyDB. All rights reserved.
+  </footer>
+  <script src="{{ url_for('static', filename='scripts.js') }}"></script>
+</body>
+</html>

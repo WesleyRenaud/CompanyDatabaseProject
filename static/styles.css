@@ -1,0 +1,547 @@
+/* =========================
+   Base Styles & Variables
+   ========================= */
+:root {
+  --bg: #f7f9fc;
+  --text: #222;
+  --primary: #2563eb;
+  --nav-bg: #fff;
+  --border: #e5e7eb;
+  --footer-bg: #f1f5f9;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* =========================
+   Header & Navigation
+   ========================= */
+header {
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 0.8rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+}
+
+header h1 {
+  font-size: 1.2rem;
+  margin: 0;
+  color: var(--primary);
+}
+
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  margin-left: 1rem;
+  font-weight: 500;
+}
+
+nav a:hover {
+  color: var(--primary);
+}
+
+/* =========================
+   Main Content
+   ========================= */
+main {
+  flex: 1;
+  padding: 2rem 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+h1, h2 {
+  color: var(--primary);
+  margin-top: 0;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 400px;
+}
+
+label {
+  font-weight: 600;
+}
+
+input {
+  padding: 0.7rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font-size: 1rem;
+}
+
+button {
+  background-color: var(--primary);
+  color: white;
+  padding: 0.7rem 1rem;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background-color: #1e4fd1;
+}
+
+/* =========================
+   Footer
+   ========================= */
+footer {
+  background: var(--footer-bg);
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* =========================
+   Responsive
+   ========================= */
+@media (max-width: 600px) {
+  nav a {
+    margin-left: 0.6rem;
+  }
+  main {
+    padding: 1.5rem 1rem;
+  }
+}
+
+/* =========================
+   Logout Button
+   ========================= */
+.logout-btn {
+  margin-left: 1rem;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.9rem;
+  background-color: #ef4444; /* Red for logout */
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.logout-btn:hover {
+  background-color: #dc2626;
+}
+
+/* =========================
+   Flash Messages (Toasts)
+   ========================= */
+#flash-messages {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.flash {
+  pointer-events: auto;
+  min-width: 260px;
+  max-width: 380px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  color: white;
+  font-weight: 500;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  animation: fadeInSlide 0.3s ease-out forwards;
+}
+
+/* Flash categories */
+.flash.success {
+  background: linear-gradient(135deg, #27ae60, #2ecc71);
+}
+
+.flash.error {
+  background: linear-gradient(135deg, #e74c3c, #ff6b6b);
+}
+
+.flash.info {
+  background: linear-gradient(135deg, #3498db, #5dade2);
+}
+
+.flash.warning {
+  background: linear-gradient(135deg, #f39c12, #f1c40f);
+  color: #fffbe6;
+}
+
+/* Entrance animation */
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade out animation */
+.flash.fade-out {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+
+/* Form styling for inputs and select */
+form input[type="text"],
+form input[type="password"],
+form select {
+  width: 100%;
+  max-width: 400px;
+  padding: 10px 12px;
+  margin: 6px 0 16px 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 1rem;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+form input[type="text"]:focus,
+form input[type="password"]:focus,
+form select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+form button {
+  padding: 10px 18px;
+  background-color: var(--primary);
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+form button:hover {
+  background-color: #1d4ed8; /* Darker shade of primary */
+}
+
+/* Label styling */
+form label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* Table Styling */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.5rem;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.table th,
+.table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.table th {
+  background-color: var(--primary);
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.table tbody tr:nth-child(even) {
+  background-color: #f9fafb;
+}
+
+.table tbody tr:hover {
+  background-color: #e5f1ff;
+  transition: background-color 0.2s ease;
+}
+
+.table td {
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+/* Optional: responsive table for small screens */
+@media (max-width: 600px) {
+  .table th,
+  .table td {
+    padding: 8px 10px;
+  }
+}
+
+/* Department filter dropdown */
+#filter {
+  width: 100%;
+  max-width: 300px;
+  padding: 8px 12px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: #fff;
+  color: var(--text);
+  outline: none;
+  cursor: pointer;
+  margin-bottom: 1rem;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+#filter:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+/* Hover effect for options */
+#filter option:hover {
+  background-color: rgba(37, 99, 235, 0.1);
+}
+
+/* Multi-select support if needed */
+#filter[multiple] {
+  min-height: 120px;
+  overflow-y: auto;
+}
+
+/* Label styling */
+label[for="sort-by"] {
+  font-weight: 500;
+  margin-right: 8px;
+  color: var(--text);
+}
+
+/* Sort dropdown styling */
+#sort-by {
+  padding: 6px 10px;
+  font-size: 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: var(--nav-bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover & focus states */
+#sort-by:hover {
+  border-color: var(--primary);
+  box-shadow: 0 0 4px rgba(37, 99, 235, 0.3);
+}
+
+#sort-by:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 6px rgba(37, 99, 235, 0.4);
+}
+
+/* Option styling (some browsers may not support this fully) */
+#sort-by option {
+  padding: 4px 8px;
+}
+
+.table-header {
+  display: flex;
+  justify-content: flex-end; /* Push controls to the right */
+  margin-bottom: 10px;
+}
+
+.table-controls button {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  margin-left: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.table-controls button:hover {
+  background-color: #1e40af; /* Slightly darker blue */
+}
+
+a:link, a:visited {
+  color: blue;
+}
+
+#upsert {
+  padding: 10px;
+  background-color: white;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Employee Management Table */
+
+#employee-management-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+}
+
+#employee-management-table thead {
+  background-color: #f3f3f3;
+  border-bottom: 2px solid #ccc;
+}
+
+#employee-management-table th,
+#employee-management-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+#employee-management-table tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+#employee-management-table tr:hover {
+  background-color: #eef4ff;
+}
+
+#employee-management-table input {
+  width: 95%;
+  padding: 6px 8px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+#employee-management-table input:focus {
+  outline: none;
+  border-color: #4a74ff;
+  background-color: #f6faff;
+}
+
+/* Table action buttons  */
+.table-action-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  font-size: 0.85rem;
+  cursor: pointer;
+  font-weight: 500;
+  background-color: #f59e0b;
+  color: white;
+  transition: background-color 0.2s ease;
+}
+
+.table-action-btn:hover {
+  background-color: #d97706;
+}
+
+/* Group wrapper so buttons sit horizontally */
+.table-action-group {
+  display: flex;
+  gap: 8px;
+}
+
+.add-employee-form {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	column-gap: 20px;
+	row-gap: 15px;
+	max-width: 800px;
+	margin: 0 auto;
+}
+
+.add-employee-form > div {
+	display: flex;
+	flex-direction: column;
+}
+
+/* Submit button sits outside the grid */
+.submit-container {
+	margin-top: 20px;
+	display: flex;
+	justify-content: flex-end;
+}
+
+.submit-btn {
+  justify-self: end;
+  padding: 0.7rem 1.2rem;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.submit-btn:hover {
+  background-color: #1d4ed8;
+}
+
+.table-controls form {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* file input styling */
+.table-controls input[type="file"] {
+  padding: 6px 8px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  background: #fafafa;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+/* import button styling */
+#export-csv {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 4px;
+  background-color: #b5651d; /* warm orange-brown */
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* hover effect */
+#export-csv:hover {
+  filter: brightness(1.15);
+}
+
+/* focus highlight */
+.table-controls input[type="file"]:focus,
+#export-csv:focus {
+  outline: 2px solid #d08840;
+}

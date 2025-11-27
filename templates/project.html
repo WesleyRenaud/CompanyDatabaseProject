@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CompanyDB — Login</title>
+
+  <!-- Flask version -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+  <header>
+    <h1>CompanyDB</h1>
+    <nav>
+      <a href="/home">Employees</a>
+      <a href="/projects">Projects</a>
+      <a href="/employee-management">Employees CRUD</a>
+      <a href="/managers">Managers</a>
+    </nav>
+
+    <form action="{{ url_for('logout') }}" method="post" style="display:inline;">
+      <button type="submit" class="logout-btn">Logout</button>
+    </form>
+  </header>
+
+  <main>
+    <div id="flash-messages">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+    </div>
+
+    <h1>{{ project[1] }}</h1>
+
+    <table id="project-table" class="table">
+        <thead>
+          <tr>
+            <th>Full Name</th>
+            <th>Hours</th>
+          </tr>
+        </thead>
+        <tbody id="table-body">
+        {% for w in workers %}
+          <tr class="table-row">
+            <td class="employee-name">{{ w[0] or 'N/A' }} {{ w[1] or 'N/A' }}. {{ w[2] or 'N/A' }}</td>
+            <td class="employee-hours">{{ w[3] or 'N/A' }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    <br>
+
+    {% if user_role == 'admin' %}
+      <form id="upsert" action="{{ url_for('upsert') }}" method="post">
+        <label for="filter">Upsert Form:</label>
+
+        <!-- Employee selection -->
+        <select id="filter" name="ssn">
+        <option value="N/A" selected>Select Employee</option>
+        {% for e in employees %}
+            <option value="{{ e[0] or 'N/A' }}">{{ e[1] or 'N/A' }} {{ e[2] or 'N/A' }}. {{ e[3] or 'N/A' }}</option>
+        {% endfor %}
+        </select>
+
+        <!-- Hours input -->
+        <input type="text" placeholder="Enter Hours" name="hours">
+
+        <!-- Hidden project number -->
+        <input type="hidden" name="pnumber" value="{{ project[0] }}">
+
+        <button type="submit">Submit</button>
+      </form>
+    {% endif %}
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> CompanyDB. All rights reserved.
+  </footer>
+  <script src="{{ url_for('static', filename='scripts.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CompanyDB — Employees</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>CompanyDB</h1>
+    <nav>
+      <a href="/home">Employees</a>
+      <a href="/projects">Projects</a>
+      <a href="/employee-management">Employees CRUD</a>
+      <a href="/managers">Managers</a>
+    </nav>
+
+    <form action="{{ url_for('logout') }}" method="post" style="display:inline;">
+      <button type="submit" class="logout-btn">Logout</button>
+    </form>
+  </header>
+
+  <main>
+    <div id="flash-messages">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+      {% endwith %}
+    </div>
+
+    <div class="table-header">
+      <div class="table-controls">
+        <button id="export-csv">Export CSV</button>
+      </div>
+    </div>
+
+    <h1>Employees</h1>
+
+    <!-- Department filter dropdown -->
+    <label for="filter">Filter by Department:</label>
+    <select id="filter">
+      <option value="All" selected>All</option>
+      {% for dept in departments %}
+        <option value="{{ dept }}">{{ dept }}</option>
+      {% endfor %}
+    </select>
+    <br>
+
+    <!-- Employee search -->
+    <label for="employee-search">Search by Name:</label>
+    <input type="text" id="employee-search" placeholder="Type a name..." oninput="filterEmployees()">
+    <br><br>
+
+    <label for="sort-by">Sort by:</label>
+    <select id="sort-by">
+      <option value="name-asc">Name ↑</option>
+      <option value="name-desc">Name ↓</option>
+      <option value="hours-asc">Total Hours ↑</option>
+      <option value="hours-desc">Total Hours ↓</option>
+    </select>
+
+    <!-- Employee table -->
+    <table id="employee-table" class="table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Department</th>
+          <th># Dependents</th>
+          <th># Projects</th>
+          <th>Hours</th>
+        </tr>
+      </thead>
+      <tbody id="table-body">
+        {% for e in employees %}
+        <tr class="table-row" data-department="{{ e[3] or 'N/A' }}">
+          <td class="employee-name">{{ e[0] }} {% if e[1] %}{{ e[1] }}.{% endif %} {{ e[2] }}</td>
+          <td class="employee-department">{{ e[3] or 'N/A' }}</td>
+          <td class="employee-dependents">{{ e[4] or 0 }}</td>
+          <td class="employee-projects">{{ e[5] or 0 }}</td>
+          <td class="employee-hours">{{ e[6] or 0 }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> CompanyDB. All rights reserved.
+  </footer>
+
+  <script src="{{ url_for('static', filename='scripts.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CompanyDB — Employees</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>CompanyDB</h1>
+    <nav>
+      <a href="/home">Employees</a>
+      <a href="/projects">Projects</a>
+      <a href="/employee-management">Employees CRUD</a>
+      <a href="/managers">Managers</a>
+    </nav>
+
+    <form action="{{ url_for('logout') }}" method="post" style="display:inline;">
+      <button type="submit" class="logout-btn">Logout</button>
+    </form>
+  </header>
+
+  <main>
+    <div id="flash-messages">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+    </div>
+
+    <h1>Add Employee</h1>
+
+    <form action="{{ url_for('add_employee') }}" method="post" class="add-employee-form">
+      <div>
+        <label for="fname">First Name:</label>
+        <input type="text" id="fname" name="fname" required>
+      </div>
+      <div>
+        <label for="minit">Middle Initial:</label>
+        <input type="text" id="minit" name="minit" maxlength="1" required>
+      </div>
+      <div>
+        <label for="lname">Last Name:</label>
+        <input type="text" id="lname" name="lname" required>
+      </div>
+      <div>
+        <label for="ssn">SSN:</label>
+        <input type="text" id="ssn" name="ssn" maxlength="9" required>
+      </div>
+      <div>
+        <label for="address">Address:</label>
+        <input type="text" id="address" name="address" required>
+      </div>
+      <div>
+        <label for="sex">Sex:</label>
+        <input type="text" id="sex" name="sex" maxlength="1" required>
+      </div>
+      <div>
+        <label for="salary">Salary:</label>
+        <input type="number" id="salary" name="salary" required>
+      </div>
+      <div>
+        <label for="dno">Department # (Dno):</label>
+        <input type="number" id="dno" name="dno" required>
+      </div>
+
+      <div class="submit-container">
+        <button type="submit" class="submit-btn">Add Employee</button>
+      </div>
+    </form>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> CompanyDB. All rights reserved.
+  </footer>
+
+  <script src="{{ url_for('static', filename='scripts.js') }}"></script>
+</body>
+</html>
